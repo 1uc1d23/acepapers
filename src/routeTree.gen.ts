@@ -10,9 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookmarksRouteImport } from './routes/bookmarks'
 import { Route as PapersRouteImport } from './routes/papers'
+import { Route as TopicalsRouteImport } from './routes/topicals'
 import { Route as PaperIdRouteImport } from './routes/paper.$id'
 import { Route as PapersQualificationRouteImport } from './routes/papers.$qualification'
+import { Route as TopicalsSubjectRouteImport } from './routes/topicals.$subject'
+import { Route as TopicalsSubjectTopicRouteImport } from './routes/topicals.$subject.$topic'
 import { Route as PapersQualificationBoardSubjectRouteImport } from './routes/papers.$qualification.$board.$subject'
 import { Route as PapersQualificationBoardSubjectYearRouteImport } from './routes/papers.$qualification.$board.$subject.$year'
 import { Route as PapersQualificationBoardSubjectYearSessionRouteImport } from './routes/papers.$qualification.$board.$subject.$year.$session'
@@ -22,9 +26,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookmarksRoute = BookmarksRouteImport.update({
+  id: '/bookmarks',
+  path: '/bookmarks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PapersRoute = PapersRouteImport.update({
   id: '/papers',
   path: '/papers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TopicalsRoute = TopicalsRouteImport.update({
+  id: '/topicals',
+  path: '/topicals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaperIdRoute = PaperIdRouteImport.update({
@@ -36,6 +50,16 @@ const PapersQualificationRoute = PapersQualificationRouteImport.update({
   id: '/$qualification',
   path: '/$qualification',
   getParentRoute: () => PapersRoute,
+} as any)
+const TopicalsSubjectRoute = TopicalsSubjectRouteImport.update({
+  id: '/$subject',
+  path: '/$subject',
+  getParentRoute: () => TopicalsRoute,
+} as any)
+const TopicalsSubjectTopicRoute = TopicalsSubjectTopicRouteImport.update({
+  id: '/$topic',
+  path: '/$topic',
+  getParentRoute: () => TopicalsSubjectRoute,
 } as any)
 const PapersQualificationBoardSubjectRoute =
   PapersQualificationBoardSubjectRouteImport.update({
@@ -58,18 +82,26 @@ const PapersQualificationBoardSubjectYearSessionRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bookmarks': typeof BookmarksRoute
   '/papers': typeof PapersRouteWithChildren
+  '/topicals': typeof TopicalsRouteWithChildren
   '/paper/$id': typeof PaperIdRoute
   '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/topicals/$subject': typeof TopicalsSubjectRouteWithChildren
+  '/topicals/$subject/$topic': typeof TopicalsSubjectTopicRoute
   '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
   '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
   '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bookmarks': typeof BookmarksRoute
   '/papers': typeof PapersRouteWithChildren
+  '/topicals': typeof TopicalsRouteWithChildren
   '/paper/$id': typeof PaperIdRoute
   '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/topicals/$subject': typeof TopicalsSubjectRouteWithChildren
+  '/topicals/$subject/$topic': typeof TopicalsSubjectTopicRoute
   '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
   '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
   '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
@@ -77,9 +109,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bookmarks': typeof BookmarksRoute
   '/papers': typeof PapersRouteWithChildren
+  '/topicals': typeof TopicalsRouteWithChildren
   '/paper/$id': typeof PaperIdRoute
   '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/topicals/$subject': typeof TopicalsSubjectRouteWithChildren
+  '/topicals/$subject/$topic': typeof TopicalsSubjectTopicRoute
   '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
   '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
   '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
@@ -88,27 +124,39 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bookmarks'
     | '/papers'
+    | '/topicals'
     | '/paper/$id'
     | '/papers/$qualification'
+    | '/topicals/$subject'
+    | '/topicals/$subject/$topic'
     | '/papers/$qualification/$board/$subject'
     | '/papers/$qualification/$board/$subject/$year'
     | '/papers/$qualification/$board/$subject/$year/$session'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bookmarks'
     | '/papers'
+    | '/topicals'
     | '/paper/$id'
     | '/papers/$qualification'
+    | '/topicals/$subject'
+    | '/topicals/$subject/$topic'
     | '/papers/$qualification/$board/$subject'
     | '/papers/$qualification/$board/$subject/$year'
     | '/papers/$qualification/$board/$subject/$year/$session'
   id:
     | '__root__'
     | '/'
+    | '/bookmarks'
     | '/papers'
+    | '/topicals'
     | '/paper/$id'
     | '/papers/$qualification'
+    | '/topicals/$subject'
+    | '/topicals/$subject/$topic'
     | '/papers/$qualification/$board/$subject'
     | '/papers/$qualification/$board/$subject/$year'
     | '/papers/$qualification/$board/$subject/$year/$session'
@@ -116,7 +164,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookmarksRoute: typeof BookmarksRoute
   PapersRoute: typeof PapersRouteWithChildren
+  TopicalsRoute: typeof TopicalsRouteWithChildren
   PaperIdRoute: typeof PaperIdRoute
 }
 
@@ -129,11 +179,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bookmarks': {
+      id: '/bookmarks'
+      path: '/bookmarks'
+      fullPath: '/bookmarks'
+      preLoaderRoute: typeof BookmarksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/papers': {
       id: '/papers'
       path: '/papers'
       fullPath: '/papers'
       preLoaderRoute: typeof PapersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/topicals': {
+      id: '/topicals'
+      path: '/topicals'
+      fullPath: '/topicals'
+      preLoaderRoute: typeof TopicalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paper/$id': {
@@ -149,6 +213,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/papers/$qualification'
       preLoaderRoute: typeof PapersQualificationRouteImport
       parentRoute: typeof PapersRoute
+    }
+    '/topicals/$subject': {
+      id: '/topicals/$subject'
+      path: '/$subject'
+      fullPath: '/topicals/$subject'
+      preLoaderRoute: typeof TopicalsSubjectRouteImport
+      parentRoute: typeof TopicalsRoute
+    }
+    '/topicals/$subject/$topic': {
+      id: '/topicals/$subject/$topic'
+      path: '/$topic'
+      fullPath: '/topicals/$subject/$topic'
+      preLoaderRoute: typeof TopicalsSubjectTopicRouteImport
+      parentRoute: typeof TopicalsSubjectRoute
     }
     '/papers/$qualification/$board/$subject': {
       id: '/papers/$qualification/$board/$subject'
@@ -227,9 +305,35 @@ const PapersRouteChildren: PapersRouteChildren = {
 const PapersRouteWithChildren =
   PapersRoute._addFileChildren(PapersRouteChildren)
 
+interface TopicalsSubjectRouteChildren {
+  TopicalsSubjectTopicRoute: typeof TopicalsSubjectTopicRoute
+}
+
+const TopicalsSubjectRouteChildren: TopicalsSubjectRouteChildren = {
+  TopicalsSubjectTopicRoute: TopicalsSubjectTopicRoute,
+}
+
+const TopicalsSubjectRouteWithChildren = TopicalsSubjectRoute._addFileChildren(
+  TopicalsSubjectRouteChildren,
+)
+
+interface TopicalsRouteChildren {
+  TopicalsSubjectRoute: typeof TopicalsSubjectRouteWithChildren
+}
+
+const TopicalsRouteChildren: TopicalsRouteChildren = {
+  TopicalsSubjectRoute: TopicalsSubjectRouteWithChildren,
+}
+
+const TopicalsRouteWithChildren = TopicalsRoute._addFileChildren(
+  TopicalsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookmarksRoute: BookmarksRoute,
   PapersRoute: PapersRouteWithChildren,
+  TopicalsRoute: TopicalsRouteWithChildren,
   PaperIdRoute: PaperIdRoute,
 }
 export const routeTree = rootRouteImport
