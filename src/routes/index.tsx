@@ -1,24 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, BookOpen, Search } from "lucide-react";
+import { useState } from "react";
+import { QualificationCard, SearchCommand, SectionTitle, SubjectCard } from "@/components/ui";
+import { qualifications, subjects } from "@/data/study-data";
+export const Route=createFileRoute("/")({head:()=>({meta:[{title:"studyy — Past papers, without the digging"},{name:"description",content:"Find past papers, mark schemes, topical questions, and revision resources in one calm, organized place."},{property:"og:title",content:"studyy — Past papers, without the digging"},{property:"og:description",content:"A modern study platform for past papers and focused revision."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}]}),component:Home});
+function Home(){const [search,setSearch]=useState(false);return <main><section className="page-shell grid min-h-[620px] content-center py-16"><div className="max-w-4xl"><p className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground"><BookOpen size={15}/> Your revision library</p><h1 className="max-w-4xl font-serif text-5xl leading-[1.12] font-bold md:text-7xl">Past papers,<br/>without the digging.</h1><p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">Find past papers, mark schemes, topical questions, and revision resources in one place.</p><button onClick={()=>setSearch(true)} className="mt-10 flex h-16 w-full max-w-2xl items-center gap-4 rounded-lg border border-border bg-card px-5 text-left shadow-soft transition-all hover:border-foreground/30 hover:shadow-elevated"><Search size={20}/><span className="flex-1 text-muted-foreground">Search subjects, papers, topics…</span><kbd className="hidden rounded border border-border px-2 py-1 text-xs text-muted-foreground sm:inline">⌘ K</kbd></button><div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm"><Link to="/papers" className="hover:underline">Past Papers</Link><Link to="/topicals" className="hover:underline">Topical Questions</Link><Link to="/papers" className="hover:underline">Subjects</Link></div></div></section><SearchCommand open={search} onClose={()=>setSearch(false)}/><section className="border-y border-border bg-card py-20"><div className="page-shell"><SectionTitle title="Browse by qualification" link={<Link to="/papers" className="hidden items-center gap-2 text-sm font-medium sm:flex">View all <ArrowRight size={15}/></Link>}/><div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 lg:grid-cols-4">{qualifications.map(q=><QualificationCard key={q.slug} q={q}/>)}</div></div></section><section className="page-shell py-20"><SectionTitle title="Popular subjects" link={<Link to="/papers" className="flex items-center gap-2 text-sm font-medium">All subjects <ArrowRight size={15}/></Link>}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{subjects.map(s=><SubjectCard key={s.slug} subject={s}/>)}</div></section><section className="page-shell"><div className="grid overflow-hidden rounded-lg bg-primary text-primary-foreground md:grid-cols-[1.2fr_.8fr]"><div className="p-8 md:p-12"><p className="text-xs font-bold uppercase tracking-[0.15em] opacity-60">Focused practice</p><h2 className="mt-5 max-w-xl font-serif text-3xl leading-tight font-bold md:text-4xl">Study one topic at a time.</h2><p className="mt-4 max-w-xl leading-7 opacity-70">Build confidence with questions organized by topic, difficulty, year, and marks.</p><Link to="/topicals" className="mt-8 inline-flex items-center gap-2 rounded-md bg-background px-5 py-3 text-sm font-medium text-foreground">Explore topicals <ArrowRight size={16}/></Link></div><div className="grid grid-cols-2 gap-px bg-primary-foreground/15 p-px"><div className="grid place-items-center bg-primary p-6"><span className="font-serif text-5xl">1,240</span><span className="mt-2 text-xs opacity-60">Maths questions</span></div><div className="grid place-items-center bg-primary p-6"><span className="font-serif text-5xl">48</span><span className="mt-2 text-xs opacity-60">Curated topics</span></div></div></div></section></main>}
