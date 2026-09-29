@@ -10,33 +10,114 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PapersRouteImport } from './routes/papers'
+import { Route as PaperIdRouteImport } from './routes/paper.$id'
+import { Route as PapersQualificationRouteImport } from './routes/papers.$qualification'
+import { Route as PapersQualificationBoardSubjectRouteImport } from './routes/papers.$qualification.$board.$subject'
+import { Route as PapersQualificationBoardSubjectYearRouteImport } from './routes/papers.$qualification.$board.$subject.$year'
+import { Route as PapersQualificationBoardSubjectYearSessionRouteImport } from './routes/papers.$qualification.$board.$subject.$year.$session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PapersRoute = PapersRouteImport.update({
+  id: '/papers',
+  path: '/papers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaperIdRoute = PaperIdRouteImport.update({
+  id: '/paper/$id',
+  path: '/paper/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PapersQualificationRoute = PapersQualificationRouteImport.update({
+  id: '/$qualification',
+  path: '/$qualification',
+  getParentRoute: () => PapersRoute,
+} as any)
+const PapersQualificationBoardSubjectRoute =
+  PapersQualificationBoardSubjectRouteImport.update({
+    id: '/$board/$subject',
+    path: '/$board/$subject',
+    getParentRoute: () => PapersQualificationRoute,
+  } as any)
+const PapersQualificationBoardSubjectYearRoute =
+  PapersQualificationBoardSubjectYearRouteImport.update({
+    id: '/$year',
+    path: '/$year',
+    getParentRoute: () => PapersQualificationBoardSubjectRoute,
+  } as any)
+const PapersQualificationBoardSubjectYearSessionRoute =
+  PapersQualificationBoardSubjectYearSessionRouteImport.update({
+    id: '/$session',
+    path: '/$session',
+    getParentRoute: () => PapersQualificationBoardSubjectYearRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/papers': typeof PapersRouteWithChildren
+  '/paper/$id': typeof PaperIdRoute
+  '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
+  '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
+  '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/papers': typeof PapersRouteWithChildren
+  '/paper/$id': typeof PaperIdRoute
+  '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
+  '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
+  '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/papers': typeof PapersRouteWithChildren
+  '/paper/$id': typeof PaperIdRoute
+  '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
+  '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
+  '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/papers'
+    | '/paper/$id'
+    | '/papers/$qualification'
+    | '/papers/$qualification/$board/$subject'
+    | '/papers/$qualification/$board/$subject/$year'
+    | '/papers/$qualification/$board/$subject/$year/$session'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/papers'
+    | '/paper/$id'
+    | '/papers/$qualification'
+    | '/papers/$qualification/$board/$subject'
+    | '/papers/$qualification/$board/$subject/$year'
+    | '/papers/$qualification/$board/$subject/$year/$session'
+  id:
+    | '__root__'
+    | '/'
+    | '/papers'
+    | '/paper/$id'
+    | '/papers/$qualification'
+    | '/papers/$qualification/$board/$subject'
+    | '/papers/$qualification/$board/$subject/$year'
+    | '/papers/$qualification/$board/$subject/$year/$session'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PapersRoute: typeof PapersRouteWithChildren
+  PaperIdRoute: typeof PaperIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +129,108 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/papers': {
+      id: '/papers'
+      path: '/papers'
+      fullPath: '/papers'
+      preLoaderRoute: typeof PapersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paper/$id': {
+      id: '/paper/$id'
+      path: '/paper/$id'
+      fullPath: '/paper/$id'
+      preLoaderRoute: typeof PaperIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/papers/$qualification': {
+      id: '/papers/$qualification'
+      path: '/$qualification'
+      fullPath: '/papers/$qualification'
+      preLoaderRoute: typeof PapersQualificationRouteImport
+      parentRoute: typeof PapersRoute
+    }
+    '/papers/$qualification/$board/$subject': {
+      id: '/papers/$qualification/$board/$subject'
+      path: '/$board/$subject'
+      fullPath: '/papers/$qualification/$board/$subject'
+      preLoaderRoute: typeof PapersQualificationBoardSubjectRouteImport
+      parentRoute: typeof PapersQualificationRoute
+    }
+    '/papers/$qualification/$board/$subject/$year': {
+      id: '/papers/$qualification/$board/$subject/$year'
+      path: '/$year'
+      fullPath: '/papers/$qualification/$board/$subject/$year'
+      preLoaderRoute: typeof PapersQualificationBoardSubjectYearRouteImport
+      parentRoute: typeof PapersQualificationBoardSubjectRoute
+    }
+    '/papers/$qualification/$board/$subject/$year/$session': {
+      id: '/papers/$qualification/$board/$subject/$year/$session'
+      path: '/$session'
+      fullPath: '/papers/$qualification/$board/$subject/$year/$session'
+      preLoaderRoute: typeof PapersQualificationBoardSubjectYearSessionRouteImport
+      parentRoute: typeof PapersQualificationBoardSubjectYearRoute
+    }
   }
 }
 
+interface PapersQualificationBoardSubjectYearRouteChildren {
+  PapersQualificationBoardSubjectYearSessionRoute: typeof PapersQualificationBoardSubjectYearSessionRoute
+}
+
+const PapersQualificationBoardSubjectYearRouteChildren: PapersQualificationBoardSubjectYearRouteChildren =
+  {
+    PapersQualificationBoardSubjectYearSessionRoute:
+      PapersQualificationBoardSubjectYearSessionRoute,
+  }
+
+const PapersQualificationBoardSubjectYearRouteWithChildren =
+  PapersQualificationBoardSubjectYearRoute._addFileChildren(
+    PapersQualificationBoardSubjectYearRouteChildren,
+  )
+
+interface PapersQualificationBoardSubjectRouteChildren {
+  PapersQualificationBoardSubjectYearRoute: typeof PapersQualificationBoardSubjectYearRouteWithChildren
+}
+
+const PapersQualificationBoardSubjectRouteChildren: PapersQualificationBoardSubjectRouteChildren =
+  {
+    PapersQualificationBoardSubjectYearRoute:
+      PapersQualificationBoardSubjectYearRouteWithChildren,
+  }
+
+const PapersQualificationBoardSubjectRouteWithChildren =
+  PapersQualificationBoardSubjectRoute._addFileChildren(
+    PapersQualificationBoardSubjectRouteChildren,
+  )
+
+interface PapersQualificationRouteChildren {
+  PapersQualificationBoardSubjectRoute: typeof PapersQualificationBoardSubjectRouteWithChildren
+}
+
+const PapersQualificationRouteChildren: PapersQualificationRouteChildren = {
+  PapersQualificationBoardSubjectRoute:
+    PapersQualificationBoardSubjectRouteWithChildren,
+}
+
+const PapersQualificationRouteWithChildren =
+  PapersQualificationRoute._addFileChildren(PapersQualificationRouteChildren)
+
+interface PapersRouteChildren {
+  PapersQualificationRoute: typeof PapersQualificationRouteWithChildren
+}
+
+const PapersRouteChildren: PapersRouteChildren = {
+  PapersQualificationRoute: PapersQualificationRouteWithChildren,
+}
+
+const PapersRouteWithChildren =
+  PapersRoute._addFileChildren(PapersRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PapersRoute: PapersRouteWithChildren,
+  PaperIdRoute: PaperIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
