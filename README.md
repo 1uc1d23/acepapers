@@ -12,6 +12,7 @@ Free past papers, mark schemes and revision resources for **IGCSE**, **O Level**
 
 <p>
   <a href="https://acepapers.pages.dev/"><img src="https://img.shields.io/badge/🌐_Live_site-acepapers.pages.dev-34322d?style=for-the-badge" alt="Live site"></a>
+  <a href="https://ko-fi.com/luc1d23"><img src="https://img.shields.io/badge/☕_Support-Ko--fi-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
 
 <p>
@@ -25,7 +26,8 @@ Free past papers, mark schemes and revision resources for **IGCSE**, **O Level**
 <a href="https://acepapers.pages.dev/"><b>Open AcePapers</b></a> •
 <a href="#-features"><b>Features</b></a> •
 <a href="#-screenshots"><b>Screenshots</b></a> •
-<a href="#-getting-started"><b>Getting started</b></a>
+<a href="#-getting-started"><b>Getting started</b></a> •
+<a href="#-support"><b>Support</b></a>
 
 </div>
 
@@ -142,6 +144,12 @@ In production, set these as environment variables or secrets in Cloudflare.
 | `npm run catalog` | 🔄 Rebuilds the past-paper catalog (needs `FILE_SOURCE`) |
 | `npm run lint` | 🧹 Lints the code |
 | `npm run format` | 💅 Formats the code with Prettier |
+
+## 💖 Support
+
+AcePapers is free and always will be. If it helped you revise, you can help keep it running:
+
+<a href="https://ko-fi.com/luc1d23"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
 
 ## ⚖️ Disclaimer
 
