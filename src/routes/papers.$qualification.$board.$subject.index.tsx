@@ -1,2 +1,52 @@
-import{createFileRoute}from"@tanstack/react-router";import{ArrowRight,Breadcrumbs,PageHeader}from"@/components/ui";import{subjects,years}from"@/data/study-data";
-export const Route=createFileRoute("/papers/$qualification/$board/$subject/")({head:({params})=>{const n=params.subject.replaceAll("-"," ");return{meta:[{title:`${n} Past Papers — studyy`},{name:"description",content:`Years and sessions for ${n} past papers.`},{property:"og:title",content:`${n} Past Papers — studyy`},{property:"og:description",content:`Browse ${n} papers by year.`},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}]}},component:Page});function Page(){const p=Route.useParams();const subject=subjects.find(s=>s.slug===p.subject)?? { name: "Mathematics", slug: "mathematics", code: "9709", papers: 1260, questions: 1240, icon: "∑" };return <main className="page-shell"><Breadcrumbs items={[{label:"Papers",to:"/papers"},{label:"A Level",to:`/papers/${p.qualification}`},{label:subject.name}]}/><PageHeader eyebrow={`${p.board} · ${subject.code}`} title={`A Level ${subject.name}`} subtitle={`Complete ${p.board} resources, organized by exam year and session.`}/><h2 className="font-serif text-2xl font-bold">Available years</h2><div className="mt-6 divide-y divide-border border-y border-border">{years.map((y,i)=><a key={y} href={`/papers/${p.qualification}/${p.board}/${p.subject}/${y}`} className="group flex items-center justify-between bg-card px-5 py-5 hover:bg-secondary"><span className="font-serif text-2xl font-bold">{y}</span><span className="flex items-center gap-6 text-sm text-muted-foreground">{i===0?"3":"2"} sessions <ArrowRight size={17} className="transition-transform group-hover:translate-x-1"/></span></a>)}</div></main>}
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Breadcrumbs, PageHeader, PaperAccordion } from "@/components/ui";
+import { findCatalogSubject, loadSubjectPapers } from "@/data/catalog";
+import { qualifications } from "@/data/study-data";
+
+export const Route = createFileRoute("/papers/$qualification/$board/$subject/")({
+  loader: async ({ params }) => {
+    const subject = findCatalogSubject(params.qualification, params.subject);
+    if (!subject || subject.boardSlug !== params.board) throw notFound();
+    return { subject, papers: await loadSubjectPapers(subject) };
+  },
+  head: ({ loaderData }) => {
+    const n = loaderData?.subject.name ?? "Subject";
+    return {
+      meta: [
+        { title: `${n} Past Papers — AcePapers` },
+        { name: "description", content: `Every ${n} question paper and mark scheme on one page.` },
+        { property: "og:title", content: `${n} Past Papers — AcePapers` },
+        {
+          property: "og:description",
+          content: `Every ${n} question paper and mark scheme on one page.`,
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
+  component: Page,
+});
+
+function Page() {
+  const { subject, papers } = Route.useLoaderData();
+  const qualification = qualifications.find((q) => q.slug === subject.level)?.name ?? subject.level;
+
+  return (
+    <main className="page-shell">
+      <Breadcrumbs
+        items={[
+          { label: "Past Papers", to: "/papers" },
+          { label: qualification, to: `/papers/${subject.level}` },
+          { label: subject.name },
+        ]}
+      />
+      <PageHeader
+        eyebrow={`${subject.board} · ${subject.code}`}
+        title={`${qualification} ${subject.name}`}
+        subtitle="Every question paper and mark scheme in one place. Open a paper to see all of its sessions."
+      />
+      <PaperAccordion papers={papers} />
+    </main>
+  );
+}

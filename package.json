@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "catalog": "node --env-file-if-exists=.env scripts/build-catalog.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

@@ -30,3 +30,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local env (holds FILE_SOURCE)
+.env
+.env.*
+!.env.example

@@ -1,2 +1,39 @@
-import { createFileRoute } from "@tanstack/react-router";import { FilterBar,PageHeader,SubjectCard } from "@/components/ui";import{subjects}from"@/data/study-data";
-export const Route=createFileRoute("/papers/")({head:()=>({meta:[{title:"Past Papers — studyy"},{name:"description",content:"Browse past papers by qualification, exam board, subject, and year."},{property:"og:title",content:"Past Papers — studyy"},{property:"og:description",content:"Find the exact paper, mark scheme, and exam session you need."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}]}),component:Papers});function Papers(){return <main className="page-shell"><PageHeader eyebrow="Exam library" title="Past Papers" subtitle="Find the exact paper, mark scheme, and exam session you need."/><FilterBar/><p className="mt-10 text-xs font-bold uppercase tracking-wider text-muted-foreground">Showing {subjects.length} popular subjects</p><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{subjects.map(s=><SubjectCard key={s.slug} subject={s}/>)}</div></main>}
+import { createFileRoute } from "@tanstack/react-router";
+import { PageHeader, QualificationCard } from "@/components/ui";
+import { qualifications } from "@/data/study-data";
+
+export const Route = createFileRoute("/papers/")({
+  head: () => ({
+    meta: [
+      { title: "Past Papers — AcePapers" },
+      {
+        name: "description",
+        content: "Browse past papers by qualification, exam board, subject, and year.",
+      },
+      { property: "og:title", content: "Past Papers — AcePapers" },
+      {
+        property: "og:description",
+        content: "Find the exact paper, mark scheme, and exam session you need.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Papers,
+});
+
+function Papers() {
+  return (
+    <main className="page-shell">
+      <PageHeader
+        title="Past Papers"
+        subtitle="Find the exact paper, mark scheme, and exam session you need."
+      />
+      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {qualifications.map((q) => (
+          <QualificationCard key={q.slug} q={q} />
+        ))}
+      </div>
+    </main>
+  );
+}

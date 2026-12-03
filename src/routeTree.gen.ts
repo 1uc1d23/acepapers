@@ -12,20 +12,22 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookmarksRouteImport } from './routes/bookmarks'
 import { Route as PapersRouteImport } from './routes/papers'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TopicalsRouteImport } from './routes/topicals'
 import { Route as PaperIdRouteImport } from './routes/paper.$id'
 import { Route as PapersIndexRouteImport } from './routes/papers.index'
 import { Route as PapersQualificationRouteImport } from './routes/papers.$qualification'
+import { Route as SitemapsPagesDotxmlRouteImport } from './routes/sitemaps.pages[.]xml'
 import { Route as TopicalsIndexRouteImport } from './routes/topicals.index'
 import { Route as TopicalsSubjectRouteImport } from './routes/topicals.$subject'
 import { Route as PapersQualificationIndexRouteImport } from './routes/papers.$qualification.index'
+import { Route as SitemapsLevelFileRouteImport } from './routes/sitemaps.$level.$file'
 import { Route as TopicalsSubjectIndexRouteImport } from './routes/topicals.$subject.index'
 import { Route as TopicalsSubjectTopicRouteImport } from './routes/topicals.$subject.$topic'
+import { Route as FilesLevelCodeFileRouteImport } from './routes/files.$level.$code.$file'
 import { Route as PapersQualificationBoardSubjectRouteImport } from './routes/papers.$qualification.$board.$subject'
 import { Route as PapersQualificationBoardSubjectIndexRouteImport } from './routes/papers.$qualification.$board.$subject.index'
-import { Route as PapersQualificationBoardSubjectYearRouteImport } from './routes/papers.$qualification.$board.$subject.$year'
-import { Route as PapersQualificationBoardSubjectYearIndexRouteImport } from './routes/papers.$qualification.$board.$subject.$year.index'
-import { Route as PapersQualificationBoardSubjectYearSessionRouteImport } from './routes/papers.$qualification.$board.$subject.$year.$session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +42,16 @@ const BookmarksRoute = BookmarksRouteImport.update({
 const PapersRoute = PapersRouteImport.update({
   id: '/papers',
   path: '/papers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TopicalsRoute = TopicalsRouteImport.update({
@@ -62,6 +74,11 @@ const PapersQualificationRoute = PapersQualificationRouteImport.update({
   path: '/$qualification',
   getParentRoute: () => PapersRoute,
 } as any)
+const SitemapsPagesDotxmlRoute = SitemapsPagesDotxmlRouteImport.update({
+  id: '/sitemaps/pages.xml',
+  path: '/sitemaps/pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TopicalsIndexRoute = TopicalsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -78,6 +95,11 @@ const PapersQualificationIndexRoute =
     path: '/',
     getParentRoute: () => PapersQualificationRoute,
   } as any)
+const SitemapsLevelFileRoute = SitemapsLevelFileRouteImport.update({
+  id: '/sitemaps/$level/$file',
+  path: '/sitemaps/$level/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TopicalsSubjectIndexRoute = TopicalsSubjectIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -87,6 +109,11 @@ const TopicalsSubjectTopicRoute = TopicalsSubjectTopicRouteImport.update({
   id: '/$topic',
   path: '/$topic',
   getParentRoute: () => TopicalsSubjectRoute,
+} as any)
+const FilesLevelCodeFileRoute = FilesLevelCodeFileRouteImport.update({
+  id: '/files/$level/$code/$file',
+  path: '/files/$level/$code/$file',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PapersQualificationBoardSubjectRoute =
   PapersQualificationBoardSubjectRouteImport.update({
@@ -100,76 +127,65 @@ const PapersQualificationBoardSubjectIndexRoute =
     path: '/',
     getParentRoute: () => PapersQualificationBoardSubjectRoute,
   } as any)
-const PapersQualificationBoardSubjectYearRoute =
-  PapersQualificationBoardSubjectYearRouteImport.update({
-    id: '/$year',
-    path: '/$year',
-    getParentRoute: () => PapersQualificationBoardSubjectRoute,
-  } as any)
-const PapersQualificationBoardSubjectYearIndexRoute =
-  PapersQualificationBoardSubjectYearIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PapersQualificationBoardSubjectYearRoute,
-  } as any)
-const PapersQualificationBoardSubjectYearSessionRoute =
-  PapersQualificationBoardSubjectYearSessionRouteImport.update({
-    id: '/$session',
-    path: '/$session',
-    getParentRoute: () => PapersQualificationBoardSubjectYearRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bookmarks': typeof BookmarksRoute
   '/papers': typeof PapersRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topicals': typeof TopicalsRouteWithChildren
   '/paper/$id': typeof PaperIdRoute
   '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/sitemaps/pages.xml': typeof SitemapsPagesDotxmlRoute
   '/topicals/$subject': typeof TopicalsSubjectRouteWithChildren
   '/papers/': typeof PapersIndexRoute
   '/topicals/': typeof TopicalsIndexRoute
+  '/sitemaps/$level/$file': typeof SitemapsLevelFileRoute
   '/topicals/$subject/$topic': typeof TopicalsSubjectTopicRoute
   '/papers/$qualification/': typeof PapersQualificationIndexRoute
   '/topicals/$subject/': typeof TopicalsSubjectIndexRoute
+  '/files/$level/$code/$file': typeof FilesLevelCodeFileRoute
   '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
-  '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
   '/papers/$qualification/$board/$subject/': typeof PapersQualificationBoardSubjectIndexRoute
-  '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
-  '/papers/$qualification/$board/$subject/$year/': typeof PapersQualificationBoardSubjectYearIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bookmarks': typeof BookmarksRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/paper/$id': typeof PaperIdRoute
+  '/sitemaps/pages.xml': typeof SitemapsPagesDotxmlRoute
   '/papers': typeof PapersIndexRoute
   '/topicals': typeof TopicalsIndexRoute
+  '/sitemaps/$level/$file': typeof SitemapsLevelFileRoute
   '/topicals/$subject/$topic': typeof TopicalsSubjectTopicRoute
   '/papers/$qualification': typeof PapersQualificationIndexRoute
   '/topicals/$subject': typeof TopicalsSubjectIndexRoute
+  '/files/$level/$code/$file': typeof FilesLevelCodeFileRoute
   '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectIndexRoute
-  '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
-  '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bookmarks': typeof BookmarksRoute
   '/papers': typeof PapersRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topicals': typeof TopicalsRouteWithChildren
   '/paper/$id': typeof PaperIdRoute
   '/papers/$qualification': typeof PapersQualificationRouteWithChildren
+  '/sitemaps/pages.xml': typeof SitemapsPagesDotxmlRoute
   '/topicals/$subject': typeof TopicalsSubjectRouteWithChildren
   '/papers/': typeof PapersIndexRoute
   '/topicals/': typeof TopicalsIndexRoute
+  '/sitemaps/$level/$file': typeof SitemapsLevelFileRoute
   '/topicals/$subject/$topic': typeof TopicalsSubjectTopicRoute
   '/papers/$qualification/': typeof PapersQualificationIndexRoute
   '/topicals/$subject/': typeof TopicalsSubjectIndexRoute
+  '/files/$level/$code/$file': typeof FilesLevelCodeFileRoute
   '/papers/$qualification/$board/$subject': typeof PapersQualificationBoardSubjectRouteWithChildren
-  '/papers/$qualification/$board/$subject/$year': typeof PapersQualificationBoardSubjectYearRouteWithChildren
   '/papers/$qualification/$board/$subject/': typeof PapersQualificationBoardSubjectIndexRoute
-  '/papers/$qualification/$board/$subject/$year/$session': typeof PapersQualificationBoardSubjectYearSessionRoute
-  '/papers/$qualification/$board/$subject/$year/': typeof PapersQualificationBoardSubjectYearIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -177,60 +193,72 @@ export interface FileRouteTypes {
     | '/'
     | '/bookmarks'
     | '/papers'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/topicals'
     | '/paper/$id'
     | '/papers/$qualification'
+    | '/sitemaps/pages.xml'
     | '/topicals/$subject'
     | '/papers/'
     | '/topicals/'
+    | '/sitemaps/$level/$file'
     | '/topicals/$subject/$topic'
     | '/papers/$qualification/'
     | '/topicals/$subject/'
+    | '/files/$level/$code/$file'
     | '/papers/$qualification/$board/$subject'
-    | '/papers/$qualification/$board/$subject/$year'
     | '/papers/$qualification/$board/$subject/'
-    | '/papers/$qualification/$board/$subject/$year/$session'
-    | '/papers/$qualification/$board/$subject/$year/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/bookmarks'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/paper/$id'
+    | '/sitemaps/pages.xml'
     | '/papers'
     | '/topicals'
+    | '/sitemaps/$level/$file'
     | '/topicals/$subject/$topic'
     | '/papers/$qualification'
     | '/topicals/$subject'
+    | '/files/$level/$code/$file'
     | '/papers/$qualification/$board/$subject'
-    | '/papers/$qualification/$board/$subject/$year/$session'
-    | '/papers/$qualification/$board/$subject/$year'
   id:
     | '__root__'
     | '/'
     | '/bookmarks'
     | '/papers'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/topicals'
     | '/paper/$id'
     | '/papers/$qualification'
+    | '/sitemaps/pages.xml'
     | '/topicals/$subject'
     | '/papers/'
     | '/topicals/'
+    | '/sitemaps/$level/$file'
     | '/topicals/$subject/$topic'
     | '/papers/$qualification/'
     | '/topicals/$subject/'
+    | '/files/$level/$code/$file'
     | '/papers/$qualification/$board/$subject'
-    | '/papers/$qualification/$board/$subject/$year'
     | '/papers/$qualification/$board/$subject/'
-    | '/papers/$qualification/$board/$subject/$year/$session'
-    | '/papers/$qualification/$board/$subject/$year/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookmarksRoute: typeof BookmarksRoute
   PapersRoute: typeof PapersRouteWithChildren
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TopicalsRoute: typeof TopicalsRouteWithChildren
   PaperIdRoute: typeof PaperIdRoute
+  SitemapsPagesDotxmlRoute: typeof SitemapsPagesDotxmlRoute
+  SitemapsLevelFileRoute: typeof SitemapsLevelFileRoute
+  FilesLevelCodeFileRoute: typeof FilesLevelCodeFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -254,6 +282,20 @@ declare module '@tanstack/react-router' {
       path: '/papers'
       fullPath: '/papers'
       preLoaderRoute: typeof PapersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/topicals': {
@@ -284,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PapersQualificationRouteImport
       parentRoute: typeof PapersRoute
     }
+    '/sitemaps/pages.xml': {
+      id: '/sitemaps/pages.xml'
+      path: '/sitemaps/pages.xml'
+      fullPath: '/sitemaps/pages.xml'
+      preLoaderRoute: typeof SitemapsPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topicals/': {
       id: '/topicals/'
       path: '/'
@@ -305,6 +354,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PapersQualificationIndexRouteImport
       parentRoute: typeof PapersQualificationRoute
     }
+    '/sitemaps/$level/$file': {
+      id: '/sitemaps/$level/$file'
+      path: '/sitemaps/$level/$file'
+      fullPath: '/sitemaps/$level/$file'
+      preLoaderRoute: typeof SitemapsLevelFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topicals/$subject/': {
       id: '/topicals/$subject/'
       path: '/'
@@ -318,6 +374,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/topicals/$subject/$topic'
       preLoaderRoute: typeof TopicalsSubjectTopicRouteImport
       parentRoute: typeof TopicalsSubjectRoute
+    }
+    '/files/$level/$code/$file': {
+      id: '/files/$level/$code/$file'
+      path: '/files/$level/$code/$file'
+      fullPath: '/files/$level/$code/$file'
+      preLoaderRoute: typeof FilesLevelCodeFileRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/papers/$qualification/$board/$subject': {
       id: '/papers/$qualification/$board/$subject'
@@ -333,57 +396,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PapersQualificationBoardSubjectIndexRouteImport
       parentRoute: typeof PapersQualificationBoardSubjectRoute
     }
-    '/papers/$qualification/$board/$subject/$year': {
-      id: '/papers/$qualification/$board/$subject/$year'
-      path: '/$year'
-      fullPath: '/papers/$qualification/$board/$subject/$year'
-      preLoaderRoute: typeof PapersQualificationBoardSubjectYearRouteImport
-      parentRoute: typeof PapersQualificationBoardSubjectRoute
-    }
-    '/papers/$qualification/$board/$subject/$year/': {
-      id: '/papers/$qualification/$board/$subject/$year/'
-      path: '/'
-      fullPath: '/papers/$qualification/$board/$subject/$year/'
-      preLoaderRoute: typeof PapersQualificationBoardSubjectYearIndexRouteImport
-      parentRoute: typeof PapersQualificationBoardSubjectYearRoute
-    }
-    '/papers/$qualification/$board/$subject/$year/$session': {
-      id: '/papers/$qualification/$board/$subject/$year/$session'
-      path: '/$session'
-      fullPath: '/papers/$qualification/$board/$subject/$year/$session'
-      preLoaderRoute: typeof PapersQualificationBoardSubjectYearSessionRouteImport
-      parentRoute: typeof PapersQualificationBoardSubjectYearRoute
-    }
   }
 }
-
-interface PapersQualificationBoardSubjectYearRouteChildren {
-  PapersQualificationBoardSubjectYearSessionRoute: typeof PapersQualificationBoardSubjectYearSessionRoute
-  PapersQualificationBoardSubjectYearIndexRoute: typeof PapersQualificationBoardSubjectYearIndexRoute
-}
-
-const PapersQualificationBoardSubjectYearRouteChildren: PapersQualificationBoardSubjectYearRouteChildren =
-  {
-    PapersQualificationBoardSubjectYearSessionRoute:
-      PapersQualificationBoardSubjectYearSessionRoute,
-    PapersQualificationBoardSubjectYearIndexRoute:
-      PapersQualificationBoardSubjectYearIndexRoute,
-  }
-
-const PapersQualificationBoardSubjectYearRouteWithChildren =
-  PapersQualificationBoardSubjectYearRoute._addFileChildren(
-    PapersQualificationBoardSubjectYearRouteChildren,
-  )
 
 interface PapersQualificationBoardSubjectRouteChildren {
-  PapersQualificationBoardSubjectYearRoute: typeof PapersQualificationBoardSubjectYearRouteWithChildren
   PapersQualificationBoardSubjectIndexRoute: typeof PapersQualificationBoardSubjectIndexRoute
 }
 
 const PapersQualificationBoardSubjectRouteChildren: PapersQualificationBoardSubjectRouteChildren =
   {
-    PapersQualificationBoardSubjectYearRoute:
-      PapersQualificationBoardSubjectYearRouteWithChildren,
     PapersQualificationBoardSubjectIndexRoute:
       PapersQualificationBoardSubjectIndexRoute,
   }
@@ -452,8 +473,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookmarksRoute: BookmarksRoute,
   PapersRoute: PapersRouteWithChildren,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TopicalsRoute: TopicalsRouteWithChildren,
   PaperIdRoute: PaperIdRoute,
+  SitemapsPagesDotxmlRoute: SitemapsPagesDotxmlRoute,
+  SitemapsLevelFileRoute: SitemapsLevelFileRoute,
+  FilesLevelCodeFileRoute: FilesLevelCodeFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
