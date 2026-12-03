@@ -76,12 +76,12 @@ Free past papers, mark schemes and revision resources for **IGCSE**, **O Level**
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="public/assets/cambridge.png" alt="Cambridge" height="90"><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/cambridge-inverted.png"><source media="(prefers-color-scheme: light)" srcset="public/assets/cambridge.png"><img src="public/assets/cambridge-inverted.png" alt="Cambridge" height="90"></picture><br>
       <b>Cambridge International</b><br>
       <sub>🌍 IGCSE (25 subjects) • 📘 O Level (12) • 🎓 A Level (15)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="public/assets/aqa.png" alt="AQA" height="90"><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/aqa-inverted.png"><source media="(prefers-color-scheme: light)" srcset="public/assets/aqa.png"><img src="public/assets/aqa-inverted.png" alt="AQA" height="90"></picture><br>
       <b>AQA</b><br>
       <sub>🇬🇧 GCSE (14 subjects)</sub>
     </td>
